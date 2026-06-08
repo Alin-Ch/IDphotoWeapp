@@ -1,0 +1,180 @@
+/* pages/preview/preview.wxss */
+.page {
+  background: #f7f8fc;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ===== 照片区 ===== */
+.photo-area {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 30rpx 20rpx;
+}
+.photo-img {
+  width: 360rpx;
+  height: 460rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+  background: #f0f0f0;
+}
+.mode-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+.mtag {
+  padding: 8rpx 24rpx;
+  border: 2rpx solid #dcdfe6;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+.mtag.on {
+  border-color: #1989fa;
+  color: #1989fa;
+  background: #ecf5ff;
+}
+
+/* ===== 操作按钮 ===== */
+.action-row {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  margin: 20rpx 30rpx;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.act-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  cursor: pointer;
+}
+.act-icon { font-size: 40rpx; }
+.act-label { font-size: 22rpx; color: #666; }
+
+/* ===== Tab栏 ===== */
+.tabs-bar {
+  background: #fff;
+  margin: 0 30rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.tab-hd {
+  display: flex;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 28rpx;
+  color: #999;
+  position: relative;
+  cursor: pointer;
+}
+.tab-item.on {
+  color: #1989fa;
+  font-weight: 600;
+}
+.tab-item.on::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 4rpx;
+  background: #1989fa;
+  border-radius: 2rpx;
+}
+.tab-body {
+  padding: 28rpx;
+}
+
+/* ===== 颜色网格 ===== */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+.c-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 4rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  cursor: pointer;
+}
+.c-item.on {
+  border-color: #1989fa;
+  background: #ecf5ff;
+}
+.c-circle {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  margin-bottom: 6rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.08);
+}
+.c-label { font-size: 22rpx; color: #666; }
+
+/* ===== 渲染模式 ===== */
+.render-row {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  gap: 14rpx;
+}
+.rlabel { font-size: 26rpx; color: #666; white-space: nowrap; }
+.rlist { display: flex; gap: 10rpx; }
+.rtag {
+  padding: 6rpx 22rpx;
+  border: 2rpx solid #dcdfe6;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+.rtag.on {
+  border-color: #1989fa;
+  color: #1989fa;
+  background: #ecf5ff;
+}
+
+/* ===== 排版照 ===== */
+.layout-desc {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+}
+.layout-preview {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.layout-img {
+  width: 100%;
+  max-height: 500rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #eee;
+}
+
+/* ===== 详情 ===== */
+.detail-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.detail-cell:last-child { border-bottom: none; }
+.dl { font-size: 26rpx; color: #666; }
+.dv { font-size: 26rpx; color: #333; text-align: right; max-width: 60%; }

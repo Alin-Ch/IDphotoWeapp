@@ -1,0 +1,85 @@
+<view class="page">
+
+  <!-- 照片展示 -->
+  <view class="photo-area">
+    <image class="photo-img" src="{{ displaySrc }}" mode="aspectFit" bindtap="previewImage" />
+    <view class="mode-tags">
+      <text class="mtag {{ displayLabel==='最终效果' ? 'on' : '' }}" data-mode="final" bindtap="switchMode">最终效果</text>
+      <text class="mtag {{ displayLabel==='标准照' ? 'on' : '' }}" data-mode="standard" bindtap="switchMode">标准照</text>
+      <text class="mtag {{ displayLabel==='高清照' ? 'on' : '' }}" data-mode="hd" bindtap="switchMode" wx:if="{{ _hasHd }}">高清照</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-row">
+    <view class="act-btn" bindtap="saveCurrentImage">
+      <text class="act-icon">💾</text>
+      <text class="act-label">保存</text>
+    </view>
+    <view class="act-btn" bindtap="previewImage">
+      <text class="act-icon">🔍</text>
+      <text class="act-label">预览</text>
+    </view>
+    <view class="act-btn" bindtap="goBack">
+      <text class="act-icon">↩️</text>
+      <text class="act-label">返回</text>
+    </view>
+  </view>
+
+  <!-- 底部Tab -->
+  <view class="tabs-bar">
+    <view class="tab-hd">
+      <view class="tab-item {{ activeTab===0 ? 'on' : '' }}" data-index="0" bindtap="onTabTap">换背景</view>
+      <view class="tab-item {{ activeTab===1 ? 'on' : '' }}" data-index="1" bindtap="onTabTap">排版照</view>
+      <view class="tab-item {{ activeTab===2 ? 'on' : '' }}" data-index="2" bindtap="onTabTap">详情</view>
+    </view>
+
+    <!-- 换背景 -->
+    <view class="tab-body" wx:if="{{ activeTab === 0 }}">
+      <view class="color-grid">
+        <view wx:for="{{ bgColors }}" wx:key="key"
+          class="c-item {{ selectedBgIdx === index ? 'on' : '' }}"
+          data-index="{{ index }}" bindtap="selectBgColor"
+        >
+          <view class="c-circle" style="{{ bgColorStyles[index].style }}"></view>
+          <text class="c-label">{{ item.name }}</text>
+        </view>
+      </view>
+      <view wx:if="{{ selectedBgIdx >=0 && bgColors[selectedBgIdx].hex }}" class="render-row">
+        <text class="rlabel">渲染</text>
+        <view class="rlist">
+          <view wx:for="{{ renderModes }}" wx:key="key"
+            class="rtag {{ renderMode === item.key ? 'on' : '' }}"
+            data-key="{{ item.key }}" bindtap="onRenderModeChange"
+          >{{ item.name }}</view>
+        </view>
+      </view>
+      <view style="margin-top: 20rpx;"></view>
+      <van-button type="primary" block round
+        loading="{{ changingBg }}" disabled="{{ selectedBgIdx < 0 || changingBg }}"
+        bindtap="applyBackground" class="mt-20">应用背景色</van-button>
+    </view>
+
+    <!-- 排版照 -->
+    <view class="tab-body" wx:if="{{ activeTab === 1 }}">
+      <view class="layout-desc">六寸排版照，每版8张，适合冲印。</view>
+      <van-button type="primary" block round
+        loading="{{ generatingLayout }}" disabled="{{ generatingLayout }}"
+        bindtap="generateLayout">生成排版照</van-button>
+      <view wx:if="{{ layoutSrc }}" class="layout-preview">
+        <image class="layout-img" src="{{ layoutSrc }}" mode="aspectFit" />
+        <van-button plain type="primary" size="small" bindtap="saveLayoutImage" class="mt-10">保存排版照</van-button>
+      </view>
+    </view>
+
+    <!-- 详情 -->
+    <view class="tab-body" wx:if="{{ activeTab === 2 }}">
+      <view class="detail-cell"><text class="dl">制作时间</text><text class="dv">{{ photoMeta.createTimeStr }}</text></view>
+      <view class="detail-cell"><text class="dl">尺寸</text><text class="dv">{{ _sizeLabel }}</text></view>
+      <view class="detail-cell"><text class="dl">背景色</text><text class="dv">{{ _bgLabel }}</text></view>
+      <view class="detail-cell"><text class="dl">美颜</text><text class="dv">{{ _beautyLabel }}</text></view>
+      <view class="detail-cell"><text class="dl">高清照</text><text class="dv">{{ _hasHd ? '有' : '无' }}</text></view>
+    </view>
+  </view>
+
+</view>

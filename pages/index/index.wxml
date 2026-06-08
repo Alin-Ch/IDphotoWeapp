@@ -1,0 +1,131 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+
+  <!-- 服务器配置弹窗 -->
+  <van-action-sheet show="{{ showServerConfig }}" title="服务器配置" bind:close="closeServerConfig" z-index="999">
+    <view class="sheet-body">
+      <van-field
+        value="{{ serverUrl }}"
+        placeholder="http://192.168.1.100:8080"
+        label="后端地址"
+        bind:change="onServerUrlInput"
+        clearable
+      />
+      <view class="server-status-row">
+        <view class="status-dot {{ serverConnected ? 'green' : 'red' }}"></view>
+        <text>{{ serverConnected ? '已连接' : '未连接' }}</text>
+      </view>
+      <van-button type="primary" block bindtap="saveServerUrl" class="mt-20">保存</van-button>
+    </view>
+  </van-action-sheet>
+
+  <!-- 自定义尺寸弹窗 -->
+  <van-dialog
+    show="{{ showCustomSize }}"
+    title="自定义尺寸"
+    show-cancel-button
+    confirm-button-text="确定"
+    cancel-button-text="取消"
+    use-slot
+    bind:confirm="applyCustomSize"
+    bind:cancel="closeCustomSize"
+    bind:close="closeCustomSize"
+  >
+    <view class="dialog-body">
+      <van-field value="{{ customWidth }}" type="number" placeholder="例如: 295" label="宽度(px)" bind:change="onCustomWidthInput" />
+      <van-field value="{{ customHeight }}" type="number" placeholder="例如: 413" label="高度(px)" bind:change="onCustomHeightInput" />
+    </view>
+  </van-dialog>
+
+  <!-- 服务器状态 -->
+  <view class="server-bar {{ serverConnected ? 'conn' : '' }}" bindtap="openServerConfig">
+    <text class="sbar-icon">{{ serverConnected ? '✓' : '✗' }}</text>
+    <text class="sbar-text">{{ serverConnected ? '服务器已连接' : '未连接，点击配置' }}</text>
+  </view>
+
+  <!-- 照片选择 -->
+  <view class="card">
+    <view class="card-title">选择照片</view>
+    <view wx:if="{{ !hasImage }}" class="upload-zone" bindtap="chooseImage">
+      <text class="upload-icon">📷</text>
+      <text class="upload-text">点击选择照片</text>
+    </view>
+    <view wx:if="{{ hasImage }}" class="preview-wrap">
+      <image class="preview-img" src="{{ imagePath }}" mode="aspectFill" />
+      <view class="preview-actions">
+        <text class="action-tag" bindtap="chooseImage">重新选择</text>
+        <text class="action-tag danger" bindtap="removeImage">移除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 尺寸 -->
+  <view class="card">
+    <view class="card-title">证件照尺寸</view>
+    <view class="grid-4">
+      <view
+        wx:for="{{ photoSizes }}" wx:key="key"
+        class="grid-item {{ selectedSizeIndex === index ? 'active' : '' }}"
+        data-index="{{ index }}" bindtap="onSizeSelect"
+      >
+        <text class="gi-name">{{ item.name }}</text>
+        <text class="gi-desc">{{ item.desc || item.width+'×'+item.height }}</text>
+      </view>
+    </view>
+    <view wx:if="{{ selectedSizeIndex === -1 }}" class="custom-badge">
+      自定义: {{ selectedSize.width }}×{{ selectedSize.height }}px
+      <text class="edit-link" bindtap="openCustomSize">修改</text>
+    </view>
+  </view>
+
+  <!-- 背景色 -->
+  <view class="card">
+    <view class="card-title">背景颜色</view>
+    <view class="grid-4">
+      <view
+        wx:for="{{ bgColors }}" wx:key="key"
+        class="color-item {{ selectedBgIndex === index ? 'active' : '' }}"
+        data-index="{{ index }}" bindtap="onBgSelect"
+      >
+        <view class="color-circle" style="{{ colorStyles[index].style }}"></view>
+        <text class="color-label">{{ item.name }}</text>
+      </view>
+    </view>
+    <view wx:if="{{ selectedBg.hex }}" class="render-row">
+      <text class="render-label">渲染</text>
+      <view class="render-tags">
+        <view wx:for="{{ renderModes }}" wx:key="key"
+          class="tag {{ renderMode === item.key ? 'active' : '' }}"
+          data-key="{{ item.key }}" bindtap="onRenderModeChange"
+        >{{ item.name }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 美颜 -->
+  <view class="card">
+    <view class="card-title" style="justify-content:space-between;">
+      <text>美颜功能</text>
+      <van-switch checked="{{ beautyOpen }}" size="20px" bind:change="toggleBeauty" />
+    </view>
+    <view wx:if="{{ beautyOpen }}" class="beauty-panel">
+      <view wx:for="{{ beautyItems }}" wx:for-item="b" wx:key="k" class="beauty-row">
+        <view class="beauty-hd">
+          <text>{{ b.l }}</text>
+          <text class="beauty-val">{{ beauty[b.k] }}%</text>
+        </view>
+        <van-slider value="{{ beauty[b.k] }}" max="100" data-field="{{ b.k }}" bind:change="onBeautySliderChange" />
+      </view>
+      <van-button size="small" plain bindtap="resetBeauty" class="mt-10">重置</van-button>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="bottom-bar safe-area-bottom">
+    <van-button type="primary" block round size="large"
+      disabled="{{ !hasImage || generating }}"
+      bindtap="generate"
+    >生成证件照</van-button>
+  </view>
+
+</view>

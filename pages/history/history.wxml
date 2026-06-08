@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="hd" wx:if="{{ !isEmpty }}">
+    <text>共 {{ records.length }} 条</text>
+    <text class="clear-btn" bindtap="clearAll">清空全部</text>
+  </view>
+
+  <van-empty wx:if="{{ isEmpty }}" description="还没有制作记录">
+    <van-button type="primary" round size="small" bindtap="goToMake">去制作</van-button>
+  </van-empty>
+
+  <scroll-view scroll-y wx:if="{{ !isEmpty }}" style="height:calc(100vh - 100rpx);padding:20rpx 30rpx;box-sizing:border-box;">
+    <view wx:for="{{ records }}" wx:key="id" class="card" data-id="{{ item.id }}" bindtap="viewDetail">
+      <image class="thumb" src="{{ item.thumbSrc }}" mode="aspectFill" wx:if="{{ item.thumbSrc }}" />
+      <view class="thumb-placeholder" wx:else>
+        <text>📷</text>
+      </view>
+      <view class="info">
+        <view class="row">
+          <text class="size">{{ item._sizeLabel }}</text>
+          <text class="tag" wx:if="{{ item._bgLabel }}">{{ item._bgLabel }}</text>
+          <text class="hd-tag" wx:if="{{ item._hasHd }}">HD</text>
+        </view>
+        <text class="time">{{ item.createTimeStr }}</text>
+      </view>
+      <view class="del" catchtap="deleteRecord" data-id="{{ item.id }}">🗑️</view>
+    </view>
+  </scroll-view>
+</view>

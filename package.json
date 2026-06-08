@@ -1,0 +1,17 @@
+{
+  "name": "hivisionidphotos-weapp",
+  "version": "1.0.0",
+  "description": "基于HivisionIDPhotos后端的证件照制作小程序",
+  "main": "app.js",
+  "scripts": {},
+  "keywords": [
+    "证件照",
+    "HivisionIDPhotos"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  },
+  "author": "",
+  "type": "commonjs"
+}

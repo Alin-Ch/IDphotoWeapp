@@ -1,0 +1,202 @@
+/* pages/index/index.wxss */
+
+.page {
+  padding: 20rpx 30rpx 180rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ===== 服务器状态 ===== */
+.server-bar {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 20rpx;
+  background: #fff5f5;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #ee0a24;
+}
+.server-bar.conn {
+  background: #f0f9eb;
+  color: #07c160;
+}
+.sbar-icon { font-weight: bold; margin-right: 10rpx; }
+.sbar-text { flex: 1; }
+
+/* ===== 卡片 ===== */
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== 上传区 ===== */
+.upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 280rpx;
+  background: #f7f8fc;
+  border: 2rpx dashed #dcdfe6;
+  border-radius: 12rpx;
+}
+.upload-icon { font-size: 56rpx; }
+.upload-text { font-size: 26rpx; color: #999; margin-top: 12rpx; }
+
+.preview-wrap {
+  position: relative;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.preview-img {
+  width: 100%;
+  display: block;
+  border-radius: 10rpx;
+}
+.preview-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+  justify-content: center;
+}
+.action-tag {
+  padding: 6rpx 24rpx;
+  border: 2rpx solid #1989fa;
+  color: #1989fa;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+.action-tag.danger {
+  border-color: #ee0a24;
+  color: #ee0a24;
+}
+
+/* ===== 网格 ===== */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14rpx;
+}
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 4rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  cursor: pointer;
+}
+.grid-item.active {
+  border-color: #1989fa;
+  background: #ecf5ff;
+}
+.gi-name { font-size: 26rpx; font-weight: 500; color: #333; }
+.gi-desc { font-size: 20rpx; color: #999; margin-top: 4rpx; }
+
+.custom-badge {
+  font-size: 24rpx;
+  color: #1989fa;
+  margin-top: 12rpx;
+  text-align: center;
+}
+.edit-link { margin-left: 12rpx; text-decoration: underline; }
+
+/* ===== 颜色 ===== */
+.color-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 4rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  cursor: pointer;
+}
+.color-item.active {
+  border-color: #1989fa;
+  background: #ecf5ff;
+}
+.color-circle {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  margin-bottom: 6rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.08);
+}
+.color-label { font-size: 22rpx; color: #666; }
+
+.render-row {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+  gap: 14rpx;
+}
+.render-label { font-size: 26rpx; color: #666; white-space: nowrap; }
+.render-tags { display: flex; gap: 10rpx; }
+.tag {
+  padding: 6rpx 22rpx;
+  border: 2rpx solid #dcdfe6;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+.tag.active {
+  border-color: #1989fa;
+  color: #1989fa;
+  background: #ecf5ff;
+}
+
+/* ===== 美颜 ===== */
+.beauty-panel { padding: 8rpx 0; }
+.beauty-row { margin-bottom: 22rpx; }
+.beauty-hd {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+.beauty-val { color: #1989fa; font-weight: 500; }
+
+/* ===== 底部按钮 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 12rpx rgba(0,0,0,0.06);
+  z-index: 100;
+}
+
+/* ===== 弹窗 ===== */
+.dialog-body {
+  padding: 10rpx 30rpx 20rpx;
+}
+.sheet-body { padding: 30rpx; }
+.server-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #999;
+}
+.status-dot { width: 12rpx; height: 12rpx; border-radius: 50%; }
+.status-dot.green { background: #07c160; }
+.status-dot.red { background: #ee0a24; }
+
+
